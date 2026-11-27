@@ -1,4 +1,4 @@
-# layout.py
+# umbriel-layout
 
 A planned Python CLI for saving and restoring desktop layouts across Umbriel logins.
 

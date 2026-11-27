@@ -1,5 +1,5 @@
 [project]
-name = "layout-py"
+name = "umbriel-layout"
 version = "0.1.0"
 description = "Save and restore desktop layouts on Umbriel"
 readme = "README.md"

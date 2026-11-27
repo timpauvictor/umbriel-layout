@@ -223,7 +223,7 @@ user's own commits on top of upstream `main`. Read only; nothing was changed or 
 ### Recommendation
 
 Do A first, as a single small PR. Then ask on Discord about C (and E as the
-alternative) before writing it. Keep `layout.py` working without either: the
+alternative) before writing it. Keep `umbriel-layout` working without either: the
 focus-and-move flow in `PLAN.md` stays as the fallback, selected by feature
 detection (`umbriel msg --help` lists `--window` on the action).
 

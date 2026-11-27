@@ -7,7 +7,7 @@ branches. Implementation must start from upstream `main`, not this branch.
 
 ## 1. Goal
 
-`layout.py` restores windows by spawning an app, finding its window, and moving it to a saved
+`umbriel-layout` restores windows by spawning an app, finding its window, and moving it to a saved
 workspace and output. Umbriel 0.1.0 makes both steps fragile:
 
 - `window-move-to-workspace[-silent]` acts on the focused window only, so a restore must focus
@@ -23,7 +23,7 @@ Finish line:
   that spawn reports the same ID as `launch_id` in `umbriel windows --json`.
 
 Both ship as separate upstream pull requests (CONTRIBUTING.md "One change per pull request").
-`layout.py` must keep working without them (feature detection, section 8).
+`umbriel-layout` must keep working without them (feature detection, section 8).
 
 ## 2. Current behavior (verified)
 
@@ -181,7 +181,7 @@ Known gap from the vault: the nixos-config plan
 `Projects/nixos-fjlbvl3ofc/Plans/2026-11-27-plan-firefox-workspace-routing.md` records that an
 Umbriel `spawn` activation token "did not fix the tested Firefox remote-launch path". A launch
 that hands the URL to an already running Firefox may therefore get no `launch_id`. The first
-implementation should test Firefox and ghostty explicitly, and `layout.py` must keep the
+implementation should test Firefox and ghostty explicitly, and `umbriel-layout` must keep the
 window-ID diff as its fallback.
 
 Guarantee (to be documented): best effort. A window gets a `launch_id` only when it is claimed
@@ -307,11 +307,11 @@ Claude Code sandbox is untested; plan to run them outside it with the user's app
    the spawn reply shape before writing it.
 4. Implement C (watch field, view field, accessor, IPC reply, windows field, docs, tests). One
    pull request.
-5. In `layout.py`, add feature detection and use the new calls where present (section 8).
+5. In `umbriel-layout`, add feature detection and use the new calls where present (section 8).
 
 Dependencies: A and C are independent. C needs the decision in section 5 first.
 
-## 8. Effect on layout.py
+## 8. Effect on umbriel-layout
 
 - Detect A: `umbriel msg --help` lists `--window` on `window-move-to-workspace`. If present, skip
   the focus step; otherwise use the focus-then-move flow in `PLAN.md`.

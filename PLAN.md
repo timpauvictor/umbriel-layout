@@ -1,4 +1,4 @@
-# layout.py implementation plan
+# umbriel-layout implementation plan
 
 ## CLI contract
 
@@ -55,7 +55,7 @@ spawn-then-move shape using focus.
 ## Design
 
 - Use Python 3.14 and the standard library for the first version. Use a
-  `src/layout_py` package and register the `layout` entry point when the CLI exists.
+  `src/umbriel_layout` package and register the `layout` entry point when the CLI exists.
 - Model `Snapshot`, `WorkspaceSnapshot`, and `WindowSnapshot` as immutable typed
   dataclasses. Use ordered tuples for nested collections. Keep transformations as
   small functions and put state and I/O behind classes that own those boundaries.
@@ -64,7 +64,7 @@ spawn-then-move shape using focus.
   placement actions target a specific window and how to observe newly mapped
   windows. Use live window IDs only within the current session.
 - `SnapshotStore` owns a versioned JSON history under
-  `${XDG_STATE_HOME:-~/.local/state}/layout.py`. Keep it private to the user.
+  `${XDG_STATE_HOME:-~/.local/state}/umbriel-layout`. Keep it private to the user.
   Lock the read-modify-write operation, allocate IDs under the lock, validate
   stored data, and atomically replace the file with a sibling temporary file.
   Preserve the last valid history on failure and report corrupt or unknown formats.
