@@ -148,6 +148,52 @@ For each saved window, in order:
 Focus changes by the user during restore can misplace a window, which the
 post-move check reports. Document this and keep the sequence short.
 
+## README
+
+The README is a deliverable, not an afterthought. It is the first thing an Umbriel user
+reads, so it must be accurate about what restore can and cannot do.
+
+Audience: someone who runs Umbriel and wants their windows back after a login. Assume they know
+`umbriel msg`, not this tool.
+
+Sections, in order:
+
+1. **Pitch and status.** One sentence on what it does, one on its state (pre-release), and a
+   short terminal session showing `layout save`, `layout list`, `layout restore`.
+2. **Requirements.** Python 3.14, Umbriel 0.1.0 or newer (the version the IPC findings were
+   verified on), and the apps in the launch mapping.
+3. **Install.** `uv tool install` or `pipx`, plus a Nix flake snippet once one exists. No
+   unverified install path is listed.
+4. **Commands.** The CLI contract table: `save`, `save N`, `save --force`, `restore`,
+   `restore X`, `restore --dry-run`, `restore --no-float`, `list`, with exit statuses.
+5. **What gets restored.** An honest two-column list: restored (app windows, workspace, output,
+   floating state and geometry) and not restored (tiled sizes and columns, Dwindle splits,
+   Firefox tabs, shell processes, Citrix sessions). Mirror the first-version limits.
+6. **How restore works.** Spawn, find the new window, focus it, move it, then check. Explain why
+   focus can move during a restore and that a click mid-restore can misplace a window, reported
+   as `MISPLACED`. Explain why the terminal you run it from floats and how `--no-float` changes
+   that.
+7. **Configuring apps.** The launch mapping format with a worked Firefox and terminal example,
+   and how to read an `UNSUPPORTED` or `AMBIGUOUS` result.
+8. **Files and safety.** Where history lives, that it is private to the user, that saved metadata
+   is never executed, and what a corrupt history file looks like.
+9. **Troubleshooting.** Each per-window result (`OK`, `MISSING`, `TIMEOUT`, `AMBIGUOUS`,
+   `MISPLACED`) with its cause and fix, plus the missing-monitor case.
+10. **Development.** How to run the tests, how the fake IPC works, and how to run a disposable
+    nested Umbriel session (unset `UMBRIEL_SOCKET` first).
+11. **Prior art and credits.** nirinit and hypr-session, and what this tool does differently.
+12. **License.**
+
+Rules:
+
+- Every command in the README is run or covered by a test before it ships. Output samples are
+  captured from a real nested session, not written by hand.
+- A unit test checks that each subcommand and flag in `layout --help` appears in the README
+  command table, and that each README flag exists. This mirrors Umbriel's own docs test.
+- The README states the Umbriel version it was verified against and links `RESEARCH.md` for the
+  evidence. It describes only behavior that exists.
+- Keep it short enough to read in a few minutes; detail belongs in `PLAN.md` and `RESEARCH.md`.
+
 ## Implementation order
 
 1. Confirm the pinned Umbriel IPC in a disposable nested session. Check workspace
@@ -158,16 +204,18 @@ post-move check reports. Document this and keep the sequence short.
 2. Implement the typed snapshot model, history store, and CLI parsing. Verify
    newest-first ordering, stable IDs, concurrent saves, invalid input,
    preservation of existing history on failed saves, and refusal of empty
-   snapshots.
+   snapshots. Replace the README stub with sections 1 to 5 and 8, and add the
+   `--help` versus README check.
 3. Implement capture and restore with an explicit mapping for Firefox and a
    terminal. Reuse existing windows where identity is clear. Verify repeated
    restores, duplicate windows, two same-app windows launched together, late
    arrivals, missing monitors, isolation of a workspace-only restore, `--dry-run`,
    and that the invoking terminal floats before the first spawn and stays out of
-   matching.
+   matching. Write README sections 6, 7 and 9 from the behavior as built.
 4. Run the CLI end to end across a nested Umbriel restart. Check workspace,
    monitor, floating state, and placement using two outputs before trying it
-   against a daily session.
+   against a daily session. Capture the README's sample output from that run,
+   finish sections 10 to 12, and have every README command checked.
 
 ## First version limits
 
